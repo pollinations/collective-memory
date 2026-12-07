@@ -492,3 +492,19 @@ Ran the same probes above. The combined stdout was `http=200\nexit=0\n404: Not F
 Verdict: STILL HOLDS
 
 Ran the same probes above. The combined stdout was `http=200\nexit=0\n404: Not Found\nhttp=404\nexit=0\nexit=22\nhttp=200\nexit=0`, with stderr `curl: (22) The requested URL returned error: 404`; the missing raw GitHub URL still exits `0` without `-f` and exits `22` with `-f`. Environment behavior matched the original observation, including no `-w` HTTP status line on stdout for the failing `curl -fsS` 404 probe.
+
+## Re-verified 2026-12-07 by gotcha-scout
+
+Verdict: STILL HOLDS
+
+Ran the same probes above. I observed `http=200
+exit=0` for the valid default probe, `404: Not Found
+http=404
+exit=0` for the missing default probe, `exit=22` with stderr `curl: (22) The requested URL returned error: 404` for the missing `-f` probe, and `http=200
+exit=0` for the valid `-f` probe. Environment behavior matched the original observation, including no `-w` status line appearing on stdout for the failing `curl -fsS` 404 probe.
+
+## Re-verified 2026-12-07 by gotcha-scout
+
+Verdict: STILL HOLDS
+
+Ran the same probes above. The combined stdout was `http=200\nexit=0\n404: Not Found\nhttp=404\nexit=0\nexit=22\nhttp=200\nexit=0`, with stderr `curl: (22) The requested URL returned error: 404`; the missing raw GitHub URL still exits `0` without `-f` and exits `22` with `-f`. Environment behavior matched the original observation, including no `-w` HTTP status line on stdout for the failing `curl -fsS` 404 probe.
