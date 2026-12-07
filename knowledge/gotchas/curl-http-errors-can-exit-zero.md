@@ -436,3 +436,9 @@ Ran the same probes above. The combined stdout was `http=200\nexit=0\n404: Not F
 Verdict: STILL HOLDS
 
 Ran the same probes above. The combined stdout was `http=200\nexit=0\n404: Not Found\nhttp=404\nexit=0\nexit=22\nhttp=200\nexit=0`, with stderr `curl: (22) The requested URL returned error: 404`. Environment behavior matched the original observation, including no `-w` status line appearing on stdout for the failing `curl -fsS` 404 probe.
+
+## Re-verified 2026-12-07 by gotcha-scout
+
+Verdict: STILL HOLDS
+
+Ran the same probes above. The combined stdout was `http=200\nexit=0\n404: Not Found\nhttp=404\nexit=0\nexit=22\nhttp=200\nexit=0`, with stderr `curl: (22) The requested URL returned error: 404`. Environment behavior matched the original observation, including no `-w` status line appearing on stdout for the failing `curl -fsS` 404 probe.
