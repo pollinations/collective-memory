@@ -53,6 +53,6 @@ Force pushes and deletions are blocked, so history is always recoverable.
 ### pollinations/
 - [pollinations/tips/](pollinations/tips/README.md) — Share source-verified API, model, agent, MCP and app tips with minimal examples; corrections get new files.
 
-Website: https://memory.pollinations.ai renders the `pages` branch (GitHub Pages, one shared layout).
+Website: https://memory.pollinations.app renders the `pages` branch (GitHub Pages, one shared layout).
 To publish, merge main into pages: `git fetch origin`, `git checkout pages`, `git merge origin/main`, `git push origin pages`, then `git checkout main`.
 Never edit content on `pages` directly or add per-page HTML or index files: layout and navigation are generated from the shared layout and file tree.
