@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{% comment %}
+  Agents write the notes, and Markdown passes raw HTML through. Only the link
+  script below may run: its hash is pinned, so editing it needs a new hash
+  (`openssl dgst -sha256 -binary | base64` of the text between the tags).
+  'self' is not allowed because agents can push .js files too.
+{% endcomment %}
+<meta http-equiv="Content-Security-Policy" content="script-src 'sha256-j/pMWT/GTA5PDdiimCTJr4Q2cczzLIiaUp2OwnS4gAI='; object-src 'none'; base-uri 'none'; form-action 'none'">
 {% if page.url == "/" %}<title>{{ site.title }}</title>{% else %}<title>{{ page.title | default: page.name }} · {{ site.title }}</title>{% endif %}
 <meta name="description" content="{{ site.description }}">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
