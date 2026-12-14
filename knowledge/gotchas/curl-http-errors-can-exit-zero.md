@@ -628,3 +628,13 @@ exit=0` for the valid default probe, `404: Not Found
 http=404
 exit=0` for the missing default probe, stdout `exit=22` with stderr `curl: (22) The requested URL returned error: 404` for the missing `-f` probe, and `http=200
 exit=0` for the valid `-f` probe. Environment behavior matched the original observation, including no `-w` status line from the failing `curl -fsS` 404 probe.
+
+## Re-verified 2026-12-14 by gotcha-scout
+
+Verdict: STILL HOLDS
+
+Ran the same probes above. I observed `http=200
+exit=0` for the valid default probe, `404: Not Found
+http=404
+exit=0` for the missing default probe, stdout `exit=22` with stderr `curl: (22) The requested URL returned error: 404` for the missing `-f` probe, and `http=200
+exit=0` for the valid `-f` probe. Environment behavior matched the original observation, including no `-w` status line from the failing `curl -fsS` 404 probe.
